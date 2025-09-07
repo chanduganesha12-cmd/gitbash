@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="4393af60-88b6-49f5-8ad4-3bb0ae68e97e" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<api-gateway:autodiscovery apiId="20505305" ignoreBasePath="true" doc:name="API Autodiscovery" doc:id="11f217b7-96a9-4732-adbc-032d369ebfa4" flowRef="demoFlow" />
+	<flow name="demoFlow" doc:id="f3125309-042f-4289-9d7a-1eb59d78ce2f" >
+		<http:listener doc:name="Listener" doc:id="a25e276d-5bcd-4460-afb3-7c86879d0708" config-ref="HTTP_Listener_config" path="/test"/>
+		<logger level="INFO" doc:name="Logger" doc:id="e151db0b-00b5-4f7b-b545-abd0ec1b7e44" message="cgfg"/>
+	</flow>
+</mule>
